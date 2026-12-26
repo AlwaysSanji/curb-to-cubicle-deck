@@ -13,7 +13,12 @@
   document.getElementById("btn-next").addEventListener("click", () => show(idx + 1));
   document.getElementById("btn-print").addEventListener("click", () => window.print());
   document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
+    const tag = e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight" || e.key === " ") {
+      if (e.key === " ") e.preventDefault();
+      show(idx + 1);
+    }
     if (e.key === "ArrowLeft") show(idx - 1);
   });
 
