@@ -253,3 +253,39 @@ p { margin: 0; }
     page-break-after: always; break-after: page;
   }
 }
+
+/* v2 Photo-Driven Executive Slides */
+.slide-photo { color: #FFF; padding: 0; }
+.slide-bg-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; z-index: 0;
+}
+.slide-bg-scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(95deg, rgba(7, 25, 24, 0.94) 0%, rgba(13, 43, 42, 0.80) 56%, rgba(7, 25, 24, 0.42) 100%);
+}
+.cover-over-photo { position: relative; z-index: 2; padding: 52px 62px 16px; }
+.foot-over-photo {
+  position: relative; z-index: 2; padding: 12px 62px 24px;
+  color: #E2E8F0; border-top: 1px solid rgba(255,255,255,0.22);
+}
+.glass-stat { background: rgba(7, 25, 24, 0.68); backdrop-filter: blur(10px); }
+
+.split-photo-layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; align-items: stretch; flex: 1; min-height: 0; margin-bottom: 18px; }
+.photo-frame {
+  position: relative; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border); min-height: 320px; max-height: 410px; box-shadow: 0 12px 28px -12px rgba(13,43,42,0.22);
+}
+.photo-frame-dark { border-color: rgba(255,255,255,0.18); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 12px 16px; font-family: "JetBrains Mono", monospace; font-size: 0.74rem;
+  color: #FFF; background: linear-gradient(180deg, transparent, rgba(7,25,24,0.88));
+}
+.stack-cards { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; }
+.card-compact { padding: 20px 22px; gap: 6px; flex: 1; justify-content: center; }
+.card-compact h3 { font-size: 1.12rem; }
+.card-compact p { font-size: 0.9rem; }
+.tag-stack-inline { display: grid; grid-template-columns: 1fr; gap: 7px; }
+.tag-stack-inline span { font-size: 0.9rem; padding: 8px 12px; }
